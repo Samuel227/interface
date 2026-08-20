@@ -1,0 +1,32 @@
+{
+  "name": "member_balance_lookup",
+  "goal": "Look up member {{memberId}} and read their current savings balance.",
+  "targetUrl": "http://localhost:4010/",
+  "appKey": "legacy_member_servicing",
+  "appVariant": "v1-demo",
+  "inputSchema": [
+    {
+      "name": "memberId",
+      "type": "string",
+      "required": true,
+      "description": "Institution member identifier",
+      "sensitive": true
+    }
+  ],
+  "outputSchema": [
+    {
+      "name": "savingsBalance",
+      "type": "string",
+      "required": true,
+      "description": "Current savings balance text"
+    }
+  ],
+  "successCheckpoint": {
+    "type": "text_visible",
+    "value": "Savings Balance"
+  },
+  "riskyActionPolicy": "human_approval",
+  "seededInputs": {
+    "memberId": "12345"
+  }
+}

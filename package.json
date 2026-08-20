@@ -1,0 +1,32 @@
+{
+  "name": "interface-ai-takehome",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Computer-use automation vertical slice: LLM discovery + deterministic replay + escalation",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "app": "tsx samples/legacy-app.ts",
+    "discover": "tsx src/index.ts discover",
+    "replay": "tsx src/index.ts replay",
+    "operator": "tsx src/index.ts operator",
+    "demo:discover": "tsx src/index.ts discover --goal-file goals/member-balance.json --save-artifact artifacts/member-balance.capability.json --evidence-dir evidence/discovery-live",
+    "demo:replay": "tsx src/index.ts replay --artifact artifacts/member-balance.capability.json --inputs '{\"memberId\":\"12345\"}' --evidence-dir evidence/replay-success",
+    "demo:replay-notfound": "tsx src/index.ts replay --artifact artifacts/member-balance.capability.json --inputs '{\"memberId\":\"00000\"}' --evidence-dir evidence/replay-notfound",
+    "prepare:evidence": "tsx src/index.ts prep-evidence"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "playwright": "^1.55.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.7.4",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.2"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "cap.legacy_member_servicing.member_balance_lookup",
+  "version": "1.0.0",
+  "name": "member_balance_lookup",
+  "createdAt": "2026-08-14T00:00:00.000Z",
+  "surface": "web",
+  "target": {
+    "appKey": "legacy_member_servicing",
+    "baseUrlPattern": "http://localhost:4010",
+    "entryPath": "/",
+    "allowedDomains": [
+      "localhost"
+    ]
+  },
+  "contract": {
+    "inputs": [
+      {
+        "name": "memberId",
+        "type": "string",
+        "required": true,
+        "description": "Institution member identifier",
+        "sensitive": true
+      }
+    ],
+    "outputs": [
+      {
+        "name": "savingsBalance",
+        "type": "string",
+        "required": true,
+        "description": "Current savings balance text"
+      }
+    ],
+    "successCheckpoint": {
+      "type": "text_visible",
+      "value": "Savings Balance"
+    }
+  },
+  "safety": {
+    "allowedActions": [
+      "goto",
+      "click",
+      "type",
+      "press",
+      "extract",
+      "wait"
+    ],
+    "riskyActionPolicy": "human_approval"
+  },
+  "steps": [
+    {
+      "id": "step_1",
+      "description": "Navigate to entry URL",
+      "action": "goto",
+      "valueTemplate": "http://localhost:4010/"
+    },
+    {
+      "id": "step_2",
+      "description": "Populate lookup field",
+      "action": "type",
+      "target": {
+        "semanticName": "Member ID",
+        "selectors": [
+          {
+            "kind": "css",
+            "value": "input[name='memberId']",
+            "confidence": 0.9
+          },
+          {
+            "kind": "label",
+            "value": "Member ID",
+            "confidence": 0.8
+          }
+        ]
+      },
+      "valueTemplate": "{{memberId}}",
+      "onError": {
+        "knownOutcomes": [
+          {
+            "conditionText": "Record not found",
+            "outcomeCode": "MEMBER_NOT_FOUND",
+            "message": "No member exists"
+          },
+          {
+            "conditionText": "Permission denied",
+            "outcomeCode": "PERMISSION_DENIED",
+            "message": "Operator lacks rights"
+          }
+        ],
+        "recoverable": [
+          {
+            "conditionText": "Loading...",
+            "action": "retry_wait",
+            "maxAttempts": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "step_3",
+      "description": "Open member details",
+      "action": "click",
+      "target": {
+        "semanticName": "Lookup",
+        "selectors": [
+          {
+            "kind": "text",
+            "value": "Lookup",
+            "confidence": 0.7
+          }
+        ]
+      }
+    },
+    {
+      "id": "step_4",
+      "description": "Extract balance text",
+      "action": "extract",
+      "target": {
+        "semanticName": "Savings Balance",
+        "selectors": [
+          {
+            "kind": "css",
+            "value": "#balance-value",
+            "confidence": 0.95
+          }
+        ]
+      },
+      "outputKey": "savingsBalance"
+    }
+  ],
+  "metadata": {
+    "goal": "Look up member {{memberId}} and read their current savings balance.",
+    "discoveredBy": "llm",
+    "model": "gpt-4.1-mini",
+    "appVariant": "v1-demo"
+  }
+}
