@@ -1,4 +1,4 @@
-# interface.ai Take-Home: Computer-Use Automation
+# Computer-Use Automation
 
 This repository implements a focused end-to-end vertical slice of a computer-use backend:
 
